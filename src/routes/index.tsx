@@ -48,17 +48,17 @@ const IconBox = ({ icon: I, light }: { icon: typeof Wallet; light?: boolean }) =
 );
 
 const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`group rounded-3xl border border-border bg-card p-7 shadow-card transition duration-500 hover:-translate-y-1 ${className}`}>{children}</div>
+  <div className={`group rounded-3xl border border-border bg-card p-5 shadow-card sm:p-7 transition duration-500 hover:-translate-y-1 ${className}`}>{children}</div>
 );
 
 function Window({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-2xl border border-border bg-card shadow-card ${className}`}>
       <div className="flex items-center gap-2 border-b border-border bg-muted px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-destructive/60" /><span className="size-2.5 rounded-full bg-accent" /><span className="size-2.5 rounded-full bg-primary/60" />
+        <span className="size-2.5 shrink-0 rounded-full bg-destructive/60" /><span className="size-2.5 shrink-0 rounded-full bg-accent" /><span className="size-2.5 shrink-0 rounded-full bg-primary/60" />
         <span className="ml-3 text-xs font-medium text-muted-foreground">{title}</span>
       </div>
-      <div className="p-5">{children}</div>
+      <div className="p-2 sm:p-5">{children}</div>
     </div>
   );
 }
@@ -66,14 +66,14 @@ function Window({ title, children, className = "" }: { title: string; children: 
 function Nav() {
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-deep py-2.5 pl-6 pr-2.5 shadow-glow">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full bg-deep px-2.5 py-2.5 shadow-glow sm:pl-6">
         <img src={logo.url} alt="FarmLink" className="h-7 w-auto" />
         <div className="hidden gap-7 text-sm text-primary-foreground/80 md:flex">
           <a href="#financeiro" className="hover:text-primary-foreground">Financeiro</a>
           <a href="#custo" className="hover:text-primary-foreground">Custo de produção</a>
           <a href="#operacao" className="hover:text-primary-foreground">Operação</a>
         </div>
-        <a href="#demo" className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition hover:scale-105">Solicitar demonstração</a>
+        <a href="#demo" className="shrink-0 whitespace-nowrap rounded-full bg-accent px-3 py-2.5 text-xs font-semibold text-accent-foreground transition hover:scale-105 sm:px-5 sm:text-sm">Solicitar demonstração</a>
       </nav>
     </header>
   );
@@ -90,7 +90,7 @@ function Hero() {
     <section className="relative overflow-hidden bg-hero pt-40 pb-24">
       <div className="grid-bg absolute inset-0" />
       <div className="absolute -right-40 top-20 size-[520px] rounded-full border border-primary/15 animate-spin-slow"><span className="absolute left-1/2 top-0 size-3 rounded-full bg-primary" /></div>
-      <div className="relative mx-auto max-w-6xl px-6 text-center">
+      <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6">
         <div className="reveal"><Eyebrow n="01">Gestão para produtores de grãos</Eyebrow></div>
         <h1 className="reveal mx-auto mt-7 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
           Quanto custa produzir e como fica o <span className="text-gradient">caixa da sua fazenda?</span>
@@ -102,12 +102,14 @@ function Hero() {
 
         <div className="reveal relative mx-auto mt-16 max-w-4xl text-left">
           <Window title="FarmLink · Próximos vencimentos e recebimentos">
-            <div className="grid gap-5 md:grid-cols-[1.6fr_1fr]">
+            <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-2">
                 {rows.map((r) => (
-                  <div key={r.t} className="flex items-center justify-between rounded-xl bg-muted px-4 py-3 text-sm">
-                    <div className="flex items-center gap-3"><CalendarClock className="size-4 text-primary" /><span className="font-medium">{r.d}</span><span className="text-muted-foreground">{r.t}</span></div>
-                    <span className={`font-semibold ${r.out ? "text-destructive" : "text-primary"}`}>{r.v}</span>
+                  <div key={r.t} className="grid grid-cols-[auto_auto_1fr_auto] items-center gap-1 whitespace-nowrap rounded-xl bg-muted px-2 py-3 text-[0.625rem] min-[360px]:gap-2 min-[360px]:text-xs sm:gap-3 sm:px-4 sm:text-sm">
+                    <CalendarClock className="size-3 text-primary sm:size-4" />
+                    <span className="font-medium tabular-nums">{r.d}</span>
+                    <span className="text-muted-foreground">{r.t}</span>
+                    <span className={`text-right font-semibold tabular-nums ${r.out ? "text-destructive" : "text-primary"}`}>{r.v}</span>
                   </div>
                 ))}
               </div>
@@ -146,7 +148,7 @@ function Marquee() {
 
 function Financeiro() {
   return (
-    <section id="financeiro" className="py-28">
+    <section id="financeiro" className="scroll-mt-24 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="reveal max-w-3xl">
           <Eyebrow n="02">Contas a pagar, contas a receber e fluxo de caixa</Eyebrow>
@@ -157,14 +159,17 @@ function Financeiro() {
           <Window title="Fluxo de caixa · Março">
             <div className="relative h-40">
               <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
-              <div className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-accent/60" style={{ left: "45%", width: "30%" }} />
-              {[{ x: 45, l: "Dia 15 · Adubo vence", c: "bg-destructive" }, { x: 75, l: "Dia 25 · Recebimento venda", c: "bg-primary" }].map((p) => (
-                <div key={p.l} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${p.x}%` }}>
-                  <span className={`block size-5 rounded-full ring-4 ring-card ${p.c} animate-pulse-ring mx-auto`} />
-                  <span className="mt-3 block whitespace-nowrap text-xs font-medium">{p.l}</span>
+              <div className="absolute left-1/4 top-1/2 h-2 w-1/2 -translate-y-1/2 rounded-full bg-accent/60 sm:left-[45%] sm:w-[30%]" />
+              {[
+                { position: "left-1/4 sm:left-[45%]", label: "Dia 15 · Adubo vence", color: "bg-destructive" },
+                { position: "left-3/4 sm:left-[75%]", label: "Dia 25 · Recebimento venda", color: "bg-primary" },
+              ].map(({ position, label, color }) => (
+                <div key={label} className={`absolute top-1/2 w-[46%] -translate-x-1/2 -translate-y-2.5 text-center sm:w-max ${position}`}>
+                  <span className={`animate-pulse-ring mx-auto block size-5 rounded-full ring-4 ring-card ${color}`} />
+                  <span className="mt-3 block text-xs font-medium">{label}</span>
                 </div>
               ))}
-              <span className="absolute left-[60%] top-6 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">10 dias de diferença</span>
+              <span className="absolute left-1/2 top-6 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground sm:left-[60%]">10 dias de diferença</span>
             </div>
           </Window>
         </div>
@@ -191,7 +196,7 @@ function Custo() {
     { n: "Talhão Chapada", ha: "R$ 4.410", sc: "R$ 67,90", b: [["Insumos", 58], ["Horas de máquina", 28], ["Equipe", 14]], hi: false },
   ];
   return (
-    <section id="custo" className="relative overflow-hidden bg-deep py-28 text-primary-foreground">
+    <section id="custo" className="relative overflow-hidden scroll-mt-24 bg-deep py-16 text-primary-foreground md:py-28">
       <div className="absolute -left-32 -top-32 size-96 rounded-full border border-primary-foreground/10 animate-spin-slow" />
       <div className="absolute -bottom-40 right-0 size-[500px] rounded-full bg-primary/30 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-6">
@@ -202,11 +207,11 @@ function Custo() {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {talhoes.map((t) => (
-            <div key={t.n} className="reveal rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-7 backdrop-blur">
-              <div className="flex items-center justify-between"><span className="flex items-center gap-2 font-semibold"><MapPin className="size-4 text-accent" />{t.n}</span>{t.hi && <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">+ R$ 910/ha</span>}</div>
+            <div key={t.n} className="reveal rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 backdrop-blur sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="flex items-center gap-2 font-semibold"><MapPin className="size-4 text-accent" />{t.n}</span>{t.hi && <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">+ R$ 910/ha</span>}</div>
               <div className="mt-6 grid grid-cols-2 gap-4">
-                <div><p className="text-xs text-primary-foreground/60">Custo por hectare</p><p className="text-3xl font-semibold">{t.ha}</p></div>
-                <div><p className="text-xs text-primary-foreground/60">Custo por saca</p><p className="text-3xl font-semibold">{t.sc}</p></div>
+                <div><p className="text-xs text-primary-foreground/60">Custo por hectare</p><p className="text-2xl font-semibold sm:text-3xl">{t.ha}</p></div>
+                <div><p className="text-xs text-primary-foreground/60">Custo por saca</p><p className="text-2xl font-semibold sm:text-3xl">{t.sc}</p></div>
               </div>
               <div className="mt-6 space-y-3 text-sm">
                 {t.b.map(([l, w]) => (<div key={l as string}><div className="flex justify-between text-primary-foreground/80"><span>{l}</span><span>{w}%</span></div><div className="mt-1.5 h-2 rounded-full bg-primary-foreground/10"><div className="animate-grow h-full rounded-full bg-accent" style={{ width: `${w}%` }} /></div></div>))}
@@ -223,14 +228,14 @@ function Form() {
   const [sent, setSent] = useState(false);
   const inp = "w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15";
   return (
-    <section id="demo" className="py-28">
+    <section id="demo" className="scroll-mt-24 py-16 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
         <div className="reveal">
           <Eyebrow n="✓">Demonstração</Eyebrow>
           <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">Veja o financeiro e o custo da safra na prática</h2>
           <p className="mt-5 text-lg text-muted-foreground">Deixe seu contato e conte o que você cultiva. A equipe do FarmLink chama você no WhatsApp para mostrar onde conferir o que tem a pagar, quando deve receber e quanto está custando produzir.</p>
         </div>
-        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="reveal space-y-4 rounded-3xl border border-border bg-card p-8 shadow-card">
+        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="reveal space-y-4 rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
           {sent ? (
             <div className="py-12 text-center"><CheckCircle2 className="mx-auto size-14 text-primary animate-float" /><p className="mt-4 text-lg font-semibold">Recebemos seu contato!</p><p className="text-muted-foreground">Em breve chamamos você no WhatsApp.</p></div>
           ) : (<>
@@ -248,7 +253,7 @@ function Form() {
 
 function Operacao() {
   return (
-    <section id="operacao" className="bg-muted py-28">
+    <section id="operacao" className="scroll-mt-24 bg-muted py-16 md:py-28">
       <div className="mx-auto max-w-6xl space-y-8 px-6">
         <div className="grid gap-8 md:grid-cols-2">
           <Card className="reveal">
@@ -257,7 +262,7 @@ function Operacao() {
             <p className="mt-3 text-muted-foreground">Veja, por item e fornecedor, quanto você comprou, quanto já recebeu e o que ainda está pendente. Se o pedido foi de 20 toneladas de adubo e chegaram 12, você sabe que ainda tem 8 toneladas a receber antes de fazer outro pedido.</p>
             <p className="mt-3 text-muted-foreground">Na hora de negociar a próxima compra, consulte o histórico para comparar o preço e as condições dos pedidos anteriores.</p>
             <div className="mt-6 rounded-2xl bg-muted p-4 text-sm">
-              <div className="flex justify-between"><span className="flex items-center gap-2"><Truck className="size-4 text-primary" />Adubo · 20 t</span><span className="font-semibold">12 recebidas · 8 pendentes</span></div>
+              <div className="flex flex-wrap justify-between gap-2"><span className="flex items-center gap-2"><Truck className="size-4 text-primary" />Adubo · 20 t</span><span className="font-semibold">12 recebidas · 8 pendentes</span></div>
               <div className="mt-3 h-2 rounded-full bg-border"><div className="animate-grow h-full w-[60%] rounded-full bg-primary" /></div>
             </div>
           </Card>
@@ -265,13 +270,13 @@ function Operacao() {
             <Eyebrow n="05">Manejos e baixa de insumos</Eyebrow>
             <h3 className="mt-6 text-2xl font-semibold">O adubo saiu do barracão. Em qual talhão entrou esse custo?</h3>
             <p className="mt-3 text-muted-foreground">Se 5 das 12 toneladas recebidas foram aplicadas na Baixada, registre o talhão, a quantidade usada e as horas de máquina e de trabalho da equipe. Ao registrar a aplicação, o sistema dá baixa no estoque de insumos. Os recursos do manejo ficam registrados para você conferir quanto aquela operação custou.</p>
-            <div className="mt-6 grid grid-cols-3 gap-3 text-center text-xs">
-              {[[Sprout, "5 t aplicadas"], [Clock, "6 h máquina"], [PackageCheck, "Saldo: 7 t"]].map(([I, l]) => { const Ic = I as typeof Sprout; return (<div key={l as string} className="rounded-2xl bg-muted p-3"><Ic className="icon-hover mx-auto size-5 text-primary" /><p className="mt-2 font-medium">{l as string}</p></div>); })}
+            <div className="mt-6 grid grid-cols-3 gap-1.5 text-center text-xs sm:gap-3">
+              {[[Sprout, "5 t aplicadas"], [Clock, "6 h máquina"], [PackageCheck, "Saldo: 7 t"]].map(([I, l]) => { const Ic = I as typeof Sprout; return (<div key={l as string} className="rounded-2xl bg-muted px-1 py-3 sm:px-3"><Ic className="icon-hover mx-auto size-5 text-primary" /><p className="mt-2 font-medium">{l as string}</p></div>); })}
             </div>
           </Card>
         </div>
 
-        <div className="reveal grid gap-8 rounded-3xl border border-border bg-card p-8 shadow-card md:grid-cols-[1.2fr_1fr] md:p-12">
+        <div className="reveal grid gap-8 rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8 md:grid-cols-[1.2fr_1fr] md:p-12">
           <div>
             <Eyebrow n="06">Estoque de insumos e de grãos</Eyebrow>
             <h3 className="mt-6 text-2xl font-semibold md:text-3xl">Tem insumo para a próxima aplicação? E quanto vale o grão armazenado?</h3>
@@ -279,13 +284,13 @@ function Operacao() {
             <h4 className="mt-6 font-semibold">Valor estimado do grão em estoque</h4>
             <p className="mt-2 text-muted-foreground">Veja quantas sacas estão armazenadas, onde elas estão e o valor estimado desse volume com base na referência de preço do sistema. Assim, você consegue planejar quanto pode vender ou entregar. Se o recebimento da venda estiver previsto, consulte no fluxo de caixa quando o dinheiro deve entrar.</p>
           </div>
-          <div className="group rounded-2xl bg-deep p-6 text-primary-foreground">
+          <div className="group rounded-2xl bg-deep p-4 text-primary-foreground sm:p-6">
             <IconBox icon={Warehouse} light />
             <p className="mt-5 text-xs text-primary-foreground/60">Soja armazenada</p>
             <p className="text-4xl font-semibold">18.400 <span className="text-base font-normal">sacas</span></p>
             <div className="mt-5 space-y-2 text-sm">
-              <div className="flex justify-between border-b border-primary-foreground/10 pb-2"><span>Armazém Cooperativa</span><span>12.000 sc</span></div>
-              <div className="flex justify-between border-b border-primary-foreground/10 pb-2"><span>Silo da fazenda</span><span>6.400 sc</span></div>
+              <div className="flex flex-wrap justify-between gap-x-2 border-b border-primary-foreground/10 pb-2"><span>Armazém Cooperativa</span><span>12.000 sc</span></div>
+              <div className="flex flex-wrap justify-between gap-x-2 border-b border-primary-foreground/10 pb-2"><span>Silo da fazenda</span><span>6.400 sc</span></div>
               <div className="flex justify-between pt-1 text-accent"><span>Valor estimado</span><span className="font-semibold">R$ 2,3 mi</span></div>
             </div>
           </div>
@@ -315,7 +320,7 @@ function Operacao() {
 function Fechamento() {
   return (
     <section className="px-4 py-24">
-      <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-deep px-8 py-20 text-center text-primary-foreground md:px-16">
+      <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-deep px-4 py-14 text-center text-primary-foreground sm:px-8 md:px-16 md:py-20">
         <div className="absolute left-1/2 top-1/2 size-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-foreground/10 animate-spin-slow"><span className="absolute left-1/2 top-0 size-3 rounded-full bg-accent" /></div>
         <div className="relative">
           <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent text-accent-foreground animate-float"><Handshake className="size-8" /></span>
@@ -344,7 +349,7 @@ function Index() {
       <Operacao />
       <Fechamento />
       <footer className="bg-deep py-10 text-primary-foreground/70">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm md:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center text-sm md:flex-row md:text-left">
           <img src={logo.url} alt="FarmLink" className="h-7 w-auto" />
           <span>© {new Date().getFullYear()} FarmLink. Todos os direitos reservados.</span>
         </div>
