@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight, Wallet, Landmark, FileText, Sprout, Truck, PackageCheck, Warehouse, Tractor,
-  Handshake, CalendarClock, TrendingUp, CheckCircle2, Fuel, Wrench, Clock, MapPin, Wheat,
+  CalendarClock, TrendingUp, CheckCircle2, Fuel, Wrench, Clock, MapPin, Wheat,
 } from "lucide-react";
 import logo from "@/assets/farmlink-logo.png.asset.json";
 
@@ -29,8 +29,8 @@ function useReveal() {
   }, []);
 }
 
-const CTA = ({ light }: { light?: boolean }) => (
-  <a href="#demo" className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-semibold transition hover:-translate-y-0.5 ${light ? "bg-card text-primary-deep" : "bg-brand text-primary-foreground shadow-glow"}`}>
+const CTA = () => (
+  <a href="#demo" className="group inline-flex items-center gap-3 rounded-full bg-brand px-7 py-4 text-sm font-semibold text-primary-foreground shadow-glow transition hover:-translate-y-0.5">
     Solicitar demonstração
     <span className={`grid size-7 place-items-center rounded-full ${light ? "bg-primary text-primary-foreground" : "bg-card text-primary"}`}><ArrowRight className="size-4 transition group-hover:translate-x-0.5" /></span>
   </a>
@@ -326,24 +326,6 @@ function Operacao() {
   );
 }
 
-function Fechamento() {
-  return (
-    <section className="px-4 py-24">
-      <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-deep px-4 py-14 text-center text-primary-foreground sm:px-8 md:px-16 md:py-20">
-        <div className="absolute left-1/2 top-1/2 size-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-foreground/10 animate-spin-slow"><span className="absolute left-1/2 top-0 size-3 rounded-full bg-accent" /></div>
-        <div className="relative">
-          <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent text-accent-foreground animate-float"><Handshake className="size-8" /></span>
-          <div className="mt-6"><Eyebrow n="08" light>Fechamento e demonstração</Eyebrow></div>
-          <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">A proposta chegou. O preço cobre o custo da sua saca?</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-primary-foreground/75">Compare o preço oferecido com seu custo por saca, confira o volume disponível para entregar e veja quando está previsto o recebimento. Assim, você consegue avaliar a proposta considerando também as contas que vencem antes de o dinheiro entrar.</p>
-          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/90">Na demonstração, veja os custos da safra, as contas a pagar e a receber e a projeção do caixa no FarmLink.</p>
-          <div className="mt-9"><CTA light /></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Index() {
   useReveal();
   const ref = useRef(null);
@@ -356,7 +338,6 @@ function Index() {
       <Custo />
       <Form />
       <Operacao />
-      <Fechamento />
       <footer className="bg-deep py-10 text-primary-foreground/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center text-sm md:flex-row md:text-left">
           <img src={logo.url} alt="FarmLink" className="h-7 w-auto" />
