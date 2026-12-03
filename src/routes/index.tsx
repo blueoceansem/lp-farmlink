@@ -105,11 +105,13 @@ function Hero() {
             <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-2">
                 {rows.map((r) => (
-                  <div key={r.t} className="grid grid-cols-[auto_auto_1fr_auto] items-center gap-1 whitespace-nowrap rounded-xl bg-muted px-2 py-3 text-[0.625rem] min-[360px]:gap-2 min-[360px]:text-xs sm:gap-3 sm:px-4 sm:text-sm">
-                    <CalendarClock className="size-3 text-primary sm:size-4" />
-                    <span className="font-medium tabular-nums">{r.d}</span>
+                  <div key={r.t} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 rounded-xl bg-muted px-2 py-3 text-[0.6875rem] min-[360px]:gap-2 min-[360px]:text-xs sm:gap-3 sm:px-4 sm:text-sm">
+                    <span className="flex items-center gap-1.5 whitespace-nowrap font-medium tabular-nums sm:gap-2">
+                      <CalendarClock className="hidden size-3 text-primary min-[360px]:block sm:size-4" aria-hidden />
+                      {r.d}
+                    </span>
                     <span className="text-muted-foreground">{r.t}</span>
-                    <span className={`text-right font-semibold tabular-nums ${r.out ? "text-destructive" : "text-primary"}`}>{r.v}</span>
+                    <span className={`whitespace-nowrap text-right font-semibold tabular-nums ${r.out ? "text-destructive" : "text-primary"}`}>{r.v}</span>
                   </div>
                 ))}
               </div>
@@ -157,19 +159,26 @@ function Financeiro() {
         </div>
         <div className="reveal mt-12">
           <Window title="Fluxo de caixa · Março">
-            <div className="relative h-40">
-              <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
-              <div className="absolute left-1/4 top-1/2 h-2 w-1/2 -translate-y-1/2 rounded-full bg-accent/60 sm:left-[45%] sm:w-[30%]" />
-              {[
-                { position: "left-1/4 sm:left-[45%]", label: "Dia 15 · Adubo vence", color: "bg-destructive" },
-                { position: "left-3/4 sm:left-[75%]", label: "Dia 25 · Recebimento venda", color: "bg-primary" },
-              ].map(({ position, label, color }) => (
-                <div key={label} className={`absolute top-1/2 w-[46%] -translate-x-1/2 -translate-y-2.5 text-center sm:w-max ${position}`}>
-                  <span className={`animate-pulse-ring mx-auto block size-5 rounded-full ring-4 ring-card ${color}`} />
-                  <span className="mt-3 block text-xs font-medium">{label}</span>
-                </div>
-              ))}
-              <span className="absolute left-1/2 top-6 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground sm:left-[60%]">10 dias de diferença</span>
+            <div className="py-5 sm:py-6">
+              <div className="mb-4 text-center">
+                <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                  10 dias de diferença
+                </span>
+              </div>
+              <div className="relative grid grid-cols-2">
+                <div aria-hidden className="absolute inset-x-0 top-2.5 h-px bg-border" />
+                <div aria-hidden className="absolute inset-x-1/4 top-2.5 h-2 -translate-y-1/2 rounded-full bg-accent/60" />
+                {[
+                  { day: "Dia 15", label: "Adubo vence", color: "bg-destructive" },
+                  { day: "Dia 25", label: "Recebimento da venda", color: "bg-primary" },
+                ].map(({ day, label, color }) => (
+                  <div key={day} className="relative px-2 text-center text-xs">
+                    <span aria-hidden className={`animate-pulse-ring mx-auto block size-5 rounded-full ring-4 ring-card ${color}`} />
+                    <p className="mt-3 font-semibold">{day}</p>
+                    <p className="mt-0.5 text-muted-foreground">{label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </Window>
         </div>
